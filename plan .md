@@ -307,10 +307,10 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** Yeni kullanıcı kaydolup giriş yapabiliyor; yanlış şifre reddediliyor; DB dosyasında şifre düz metin görünmüyor.
 
 ### Faz 3 — Ana Menü ve Form Akışı
-- [ ] `MainMenuForm` + `MenuStrip` (Bölüm 5'teki menü yapısı)
-- [ ] `User` nesnesi LoginForm → MainMenuForm'a constructor ile geçiyor
-- [ ] Boş `GameForm`, `ScoreboardForm`, `SettingsForm` iskeletleri oluştur ve menüden aç
-- [ ] "Çıkış Yap" LoginForm'a geri dönüyor
+- [x] `MainMenuForm` + `MenuStrip` (Bölüm 5'teki menü yapısı)
+- [x] `User` nesnesi LoginForm → MainMenuForm'a constructor ile geçiyor
+- [x] Boş `GameForm`, `ScoreboardForm`, `SettingsForm` iskeletleri oluştur ve menüden aç
+- [x] "Çıkış Yap" LoginForm'a geri dönüyor
 
 **Kabul:** 5 formun hepsi Designer’da açılıyor, çalışırken açılıp kapanıyor, kullanıcı adı ana menüde görünüyor.
 
