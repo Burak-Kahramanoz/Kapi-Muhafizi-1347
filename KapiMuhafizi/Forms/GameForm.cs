@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using KapiMuhafizi.Assets;
 using KapiMuhafizi.Game;
 using KapiMuhafizi.Models;
 
@@ -24,6 +25,7 @@ namespace KapiMuhafizi.Forms
         private int displayedGateHp = LevelConfig.DefaultGateHp;
         private int lastRemainingCount = -1;
         private bool isAttackMouseDown;
+        private float animClockSec;
 
         /// <summary>Oyun tamamlanınca dolar; yarıda kalırsa null kalır.</summary>
         public GameResult Result { get; private set; }
@@ -47,6 +49,7 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
+            PixelSprites.EnsureInitialized();
             lblUser.Text = "Muhafız: " + currentUser.Username;
             engine = new GameEngine(currentUser, settings);
 
@@ -152,6 +155,11 @@ namespace KapiMuhafizi.Forms
 
             float dt = (float)stopwatch.Elapsed.TotalSeconds;
             stopwatch.Restart();
+
+            if (!engine.IsPaused && Result == null)
+            {
+                animClockSec += dt;
+            }
 
             engine.Update(dt);
             if (isAttackMouseDown && Result == null)
@@ -383,6 +391,8 @@ namespace KapiMuhafizi.Forms
 
         private void GameForm_Paint(object sender, PaintEventArgs e)
         {
+            PixelSprites.EnsureInitialized();
+
             Graphics g = e.Graphics;
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             g.PixelOffsetMode = PixelOffsetMode.Half;
@@ -391,11 +401,12 @@ namespace KapiMuhafizi.Forms
             g.TranslateTransform(0, HudHeight);
             g.SetClip(new Rectangle(0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight));
 
-            DrawArenaBackground(g);
+            // Piksel zemin, kale yolu ve surlar
+            g.DrawImage(PixelSprites.ArenaBackdrop, 0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight);
 
             if (engine != null)
             {
-                DrawGateAndWalls(g, engine.Gate);
+                DrawGate(g, engine.Gate);
                 DrawZombies(g);
                 DrawArrows(g);
                 DrawSwordEffect(g);
@@ -418,103 +429,92 @@ namespace KapiMuhafizi.Forms
             g.Restore(state);
         }
 
-        private static void DrawArenaBackground(Graphics g)
+        private static void DrawGate(Graphics g, Gate gate)
         {
-            // Üst yarı ve muhafızın hareket edebildiği alt yarıyı hafif ton farkıyla ayır
-            using (var topBrush = new SolidBrush(Color.FromArgb(50, 64, 42)))
-            using (var bottomBrush = new SolidBrush(Color.FromArgb(58, 72, 48)))
-            using (var pathBrush = new SolidBrush(Color.FromArgb(92, 82, 64)))
-            using (var linePen = new Pen(Color.FromArgb(80, 96, 70), 1f))
+            Bitmap gateSprite;
+            if (gate.IsDestroyed)
             {
-                int halfH = LevelConfig.ArenaHeight / 2;
-                g.FillRectangle(topBrush, 0, 0, LevelConfig.ArenaWidth, halfH);
-                g.FillRectangle(bottomBrush, 0, halfH, LevelConfig.ArenaWidth, halfH);
-
-                // Kapıya giden toprak yol
-                g.FillRectangle(pathBrush, Gate.OpeningX + 10, 0, Gate.OpeningWidth - 20, Gate.WallY);
-                g.DrawLine(linePen, 0, halfH, LevelConfig.ArenaWidth, halfH);
+                gateSprite = PixelSprites.GateBroken;
             }
-        }
-
-        private static void DrawGateAndWalls(Graphics g, Gate gate)
-        {
-            using (var wallBrush = new SolidBrush(Color.FromArgb(105, 102, 98)))
-            using (var wallBorder = new Pen(Color.FromArgb(58, 55, 52), 2f))
-            using (var gateBrush = new SolidBrush(gate.IsDestroyed
-                ? Color.FromArgb(55, 35, 25)
-                : Color.FromArgb(132, 86, 46)))
-            using (var gateBorder = new Pen(Color.FromArgb(72, 45, 22), 2f))
+            else if (gate.Hp <= gate.MaxHp / 2)
             {
-                g.FillRectangle(wallBrush, gate.LeftWallBounds);
-                g.DrawRectangle(wallBorder, gate.LeftWallBounds);
-
-                g.FillRectangle(wallBrush, gate.RightWallBounds);
-                g.DrawRectangle(wallBorder, gate.RightWallBounds);
-
-                g.FillRectangle(gateBrush, gate.OpeningBounds);
-                g.DrawRectangle(gateBorder, gate.OpeningBounds);
+                gateSprite = PixelSprites.GateDamaged;
             }
+            else
+            {
+                gateSprite = PixelSprites.GateIntact;
+            }
+
+            // Kapı görseli gerçek çarpışma kutusu (Gate.OpeningBounds) ile birebir örtüşür
+            g.DrawImage(gateSprite, gate.OpeningBounds);
         }
 
         private void DrawZombies(Graphics g)
         {
-            using (var normalBrush = new SolidBrush(Color.FromArgb(88, 158, 72)))
-            using (var fastBrush = new SolidBrush(Color.FromArgb(186, 58, 52)))
-            using (var borderPen = new Pen(Color.FromArgb(30, 42, 26), 1.5f))
-            using (var hpBackBrush = new SolidBrush(Color.FromArgb(45, 25, 25)))
-            using (var hpFillBrush = new SolidBrush(Color.FromArgb(220, 72, 60)))
+            int animFrame = ((int)(animClockSec * 5f)) % 2;
+
+            using (var hpBackBrush = new SolidBrush(Color.FromArgb(40, 22, 22)))
+            using (var hpNormalBrush = new SolidBrush(Color.FromArgb(118, 214, 92)))
+            using (var hpFastBrush = new SolidBrush(Color.FromArgb(236, 82, 72)))
             {
                 foreach (Zombie zombie in engine.Zombies)
                 {
                     Rectangle bounds = zombie.Bounds;
-                    Brush bodyBrush = zombie.Type == ZombieType.Fast ? fastBrush : normalBrush;
-                    g.FillRectangle(bodyBrush, bounds);
-                    g.DrawRectangle(borderPen, bounds);
+                    Bitmap sprite;
+                    if (zombie.Type == ZombieType.Fast)
+                    {
+                        sprite = animFrame == 0 ? PixelSprites.FastZombieFrame0 : PixelSprites.FastZombieFrame1;
+                    }
+                    else
+                    {
+                        sprite = animFrame == 0 ? PixelSprites.NormalZombieFrame0 : PixelSprites.NormalZombieFrame1;
+                    }
 
-                    // Zombi can çubuğu
+                    g.DrawImage(sprite, bounds);
+
+                    // Piksel can çubuğu
                     int barW = bounds.Width;
                     int barY = bounds.Y - 6;
                     float hpRatio = zombie.MaxHp > 0 ? (float)zombie.Hp / zombie.MaxHp : 0f;
+                    Brush fillBrush = zombie.Type == ZombieType.Fast ? hpFastBrush : hpNormalBrush;
                     g.FillRectangle(hpBackBrush, bounds.X, barY, barW, 4);
-                    g.FillRectangle(hpFillBrush, bounds.X, barY, (int)Math.Round(barW * hpRatio), 4);
+                    g.FillRectangle(fillBrush, bounds.X, barY, (int)Math.Round(barW * hpRatio), 4);
                 }
             }
         }
 
-        private static void DrawPlayer(Graphics g, Player player)
+        private void DrawPlayer(Graphics g, Player player)
         {
-            Rectangle bounds = player.Bounds;
-            using (var playerBrush = new SolidBrush(Color.FromArgb(68, 132, 208)))
-            using (var borderPen = new Pen(Color.FromArgb(230, 236, 245), 2f))
-            using (var aimPen = new Pen(Color.FromArgb(240, 200, 90), 2f))
-            {
-                g.FillRectangle(playerBrush, bounds);
-                g.DrawRectangle(borderPen, bounds);
+            bool isMoving = engine != null && (engine.MoveUp || engine.MoveDown || engine.MoveLeft || engine.MoveRight);
+            int frame = isMoving ? (((int)(animClockSec * 7f)) % 2) : 0;
+            Bitmap guardSprite = frame == 0 ? PixelSprites.GuardFrame0 : PixelSprites.GuardFrame1;
 
-                // Nişan yönü çizgisi
-                float tipX = player.X + (float)Math.Cos(player.AimAngle) * 26f;
-                float tipY = player.Y + (float)Math.Sin(player.AimAngle) * 26f;
-                g.DrawLine(aimPen, player.X, player.Y, tipX, tipY);
+            // Muhafız piksel görseli (16x16 -> 32x32 NearestNeighbor)
+            g.DrawImage(guardSprite, player.Bounds);
+
+            // Seçili silahı nişan yönünde muhafızın elinde çiz (kılıç savrulurken savurma efekti çizilir)
+            if (player.SelectedWeapon == WeaponType.Sword && engine != null && engine.IsSwordEffectActive)
+            {
+                return;
             }
+
+            Bitmap weaponSprite = player.SelectedWeapon == WeaponType.Bow
+                ? PixelSprites.BowSprite
+                : PixelSprites.SwordSprite;
+            float angleDeg = (float)(player.AimAngle * 180.0 / Math.PI);
+            float handDist = 18f;
+            float weaponX = player.X + (float)Math.Cos(player.AimAngle) * handDist;
+            float weaponY = player.Y + (float)Math.Sin(player.AimAngle) * handDist;
+
+            DrawRotatedPixelSprite(g, weaponSprite, weaponX, weaponY, angleDeg, 24, 24);
         }
 
         private void DrawArrows(Graphics g)
         {
-            using (var shaftPen = new Pen(Color.FromArgb(228, 198, 138), 2.5f))
-            using (var tipBrush = new SolidBrush(Color.FromArgb(220, 226, 232)))
+            foreach (Arrow arrow in engine.Arrows)
             {
-                foreach (Arrow arrow in engine.Arrows)
-                {
-                    float dx = (float)Math.Cos(arrow.Angle);
-                    float dy = (float)Math.Sin(arrow.Angle);
-                    float tailX = arrow.X - dx * 9f;
-                    float tailY = arrow.Y - dy * 9f;
-                    float headX = arrow.X + dx * 6f;
-                    float headY = arrow.Y + dy * 6f;
-
-                    g.DrawLine(shaftPen, tailX, tailY, headX, headY);
-                    g.FillRectangle(tipBrush, headX - 2f, headY - 2f, 4f, 4f);
-                }
+                float angleDeg = (float)(arrow.Angle * 180.0 / Math.PI);
+                DrawRotatedPixelSprite(g, PixelSprites.ArrowSprite, arrow.X, arrow.Y, angleDeg, 24, 11);
             }
         }
 
@@ -528,12 +528,28 @@ namespace KapiMuhafizi.Forms
             Rectangle box = engine.LastSwordHitBox;
             float deg = (float)(engine.LastSwordAngle * 180.0 / Math.PI);
 
-            using (var areaBrush = new SolidBrush(Color.FromArgb(65, 240, 230, 170)))
-            using (var arcPen = new Pen(Color.FromArgb(230, 245, 245, 220), 3.5f))
+            using (var slashOuter = new Pen(Color.FromArgb(225, 245, 248, 255), 4f))
+            using (var slashGold = new Pen(Color.FromArgb(190, 240, 200, 90), 2f))
             {
-                g.FillRectangle(areaBrush, box);
-                g.DrawArc(arcPen, box.X + 4, box.Y + 4, box.Width - 8, box.Height - 8, deg - 55f, 110f);
+                g.DrawArc(slashOuter, box.X + 4, box.Y + 4, box.Width - 8, box.Height - 8, deg - 58f, 116f);
+                g.DrawArc(slashGold, box.X + 8, box.Y + 8, box.Width - 16, box.Height - 16, deg - 50f, 100f);
             }
+
+            float swordCenterX = box.X + box.Width / 2f;
+            float swordCenterY = box.Y + box.Height / 2f;
+            DrawRotatedPixelSprite(g, PixelSprites.SwordSprite, swordCenterX, swordCenterY, deg + 25f, 32, 32);
+        }
+
+        private static void DrawRotatedPixelSprite(Graphics g, Bitmap sprite, float centerX, float centerY,
+            float angleDegrees, int drawWidth, int drawHeight)
+        {
+            GraphicsState saved = g.Save();
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            g.PixelOffsetMode = PixelOffsetMode.Half;
+            g.TranslateTransform(centerX, centerY);
+            g.RotateTransform(angleDegrees);
+            g.DrawImage(sprite, -drawWidth / 2f, -drawHeight / 2f, drawWidth, drawHeight);
+            g.Restore(saved);
         }
 
         private static void DrawGameOverOverlay(Graphics g, GameResult result)

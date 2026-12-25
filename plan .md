@@ -352,9 +352,9 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** Grafikler gerçek verilerle çiziliyor, CSV Excel'de düzgün açılıyor, ayarlar uygulama yeniden açılınca korunuyor.
 
 ### Faz 8 — Zorunlu piksel çizimleri ve isteğe bağlı efektler
-- [ ] Muhafız, iki zombi türü, kale kapısı, surlar, zemin, kılıç ve ok için piksel görsellerini tamamla.
-- [ ] Özgün çizimler için küçük piksel desenlerini kodla çiz veya PNG kullan. Dışarıdan alınan görsellerin kaynak ve lisanslarını README’ye ekle.
-- [ ] Görsellerin Release çıktısında bulunduğunu ve büyütüldüğünde net kaldığını kontrol et.
+- [x] Muhafız, iki zombi türü, kale kapısı, surlar, zemin, kılıç ve ok için piksel görsellerini tamamla.
+- [x] Özgün çizimler için küçük piksel desenlerini kodla çiz veya PNG kullan. Dışarıdan alınan görsellerin kaynak ve lisanslarını README’ye ekle.
+- [x] Görsellerin Release çıktısında bulunduğunu ve büyütüldüğünde net kaldığını kontrol et.
 
 **Kabul:** Oyuncu, düşmanlar ve silahlar ayırt ediliyor. Kapı açıklığı gerçek çarpışma alanıyla örtüşüyor. Geçici kutular kaldırılmış.
 
