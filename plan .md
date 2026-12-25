@@ -315,12 +315,12 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** 5 formun hepsi Designer’da açılıyor, çalışırken açılıp kapanıyor, kullanıcı adı ana menüde görünüyor.
 
 ### Faz 4 — Oyun Çekirdeği (Level 1)
-- [ ] `GameEngine`, `Player`, `Zombie`, `Gate`, `LevelConfig`
-- [ ] Timer döngüsü, DoubleBuffered, delta-time ve Bölüm 5’teki olay abonelikleri
-- [ ] Oyuncu hareketi (WASD) ve fare ile nişan
-- [ ] Zombi doğma ve kapıya yürüme
-- [ ] Zombi kapıya ulaşınca: kapı hasarı + puan kaybı (0'ın altına inmez); HUD'da kapı can barı
-- [ ] Kazanma / kaybetme tespiti (Level 1 için)
+- [x] `GameEngine`, `Player`, `Zombie`, `Gate`, `LevelConfig`
+- [x] Timer döngüsü, DoubleBuffered, delta-time ve Bölüm 5’teki olay abonelikleri
+- [x] Oyuncu hareketi (WASD) ve fare ile nişan
+- [x] Zombi doğma ve kapıya yürüme
+- [x] Zombi kapıya ulaşınca: kapı hasarı + puan kaybı (0'ın altına inmez); HUD'da kapı can barı
+- [x] Kazanma / kaybetme tespiti (Level 1 için)
 
 **Kabul:** Saldırı olmadan zombiler kapıya ulaşıyor ve kapı yıkılınca oyun duruyor. Kazanma testi silahlar eklendikten sonra yapılır.
 

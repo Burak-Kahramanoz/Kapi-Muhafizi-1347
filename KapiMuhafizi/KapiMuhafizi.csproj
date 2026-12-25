@@ -75,7 +75,12 @@
     <Compile Include="Forms\SettingsForm.Designer.cs">
       <DependentUpon>SettingsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Game\GameEngine.cs" />
+    <Compile Include="Game\Gate.cs" />
+    <Compile Include="Game\LevelConfig.cs" />
+    <Compile Include="Game\Player.cs" />
     <Compile Include="Game\WeaponType.cs" />
+    <Compile Include="Game\Zombie.cs" />
     <Compile Include="Models\AppSettings.cs" />
     <Compile Include="Models\GameResult.cs" />
     <Compile Include="Models\User.cs" />
