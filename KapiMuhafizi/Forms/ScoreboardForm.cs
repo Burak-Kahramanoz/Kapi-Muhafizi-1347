@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -89,6 +89,12 @@ namespace KapiMuhafizi.Forms
             }
 
             dgvUserScores.DataSource = table;
+            if (dgvUserScores.Columns.Count >= 7)
+            {
+                dgvUserScores.Columns["Tarih"].FillWeight = 145f;
+                dgvUserScores.Columns["Level"].FillWeight = 62f;
+                dgvUserScores.Columns["Puan"].FillWeight = 75f;
+            }
         }
 
         private void PopulateTopGrid(List<GameResult> topScores)
@@ -116,6 +122,12 @@ namespace KapiMuhafizi.Forms
             }
 
             dgvTopScores.DataSource = table;
+            if (dgvTopScores.Columns.Count >= 7)
+            {
+                dgvTopScores.Columns["#"].FillWeight = 42f;
+                dgvTopScores.Columns["Level"].FillWeight = 62f;
+                dgvTopScores.Columns["Tarih"].FillWeight = 145f;
+            }
         }
 
         private void PopulateRecentScoresChart(List<GameResult> recentScores)

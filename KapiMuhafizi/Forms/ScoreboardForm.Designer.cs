@@ -1,4 +1,4 @@
-namespace KapiMuhafizi.Forms
+﻿namespace KapiMuhafizi.Forms
 {
     partial class ScoreboardForm
     {
@@ -63,23 +63,27 @@ namespace KapiMuhafizi.Forms
             // 
             // btnExportCsv
             // 
+            this.btnExportCsv.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(236)))), ((int)(((byte)(228)))));
+            this.btnExportCsv.ForeColor = System.Drawing.Color.Black;
             this.btnExportCsv.Location = new System.Drawing.Point(752, 10);
             this.btnExportCsv.Name = "btnExportCsv";
             this.btnExportCsv.Size = new System.Drawing.Size(115, 28);
             this.btnExportCsv.TabIndex = 1;
             this.btnExportCsv.Text = "CSV\'ye Aktar";
-            this.btnExportCsv.UseVisualStyleBackColor = true;
+            this.btnExportCsv.UseVisualStyleBackColor = false;
             this.btnExportCsv.Click += new System.EventHandler(this.btnExportCsv_Click);
             // 
             // btnClose
             // 
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(236)))), ((int)(((byte)(228)))));
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.ForeColor = System.Drawing.Color.Black;
             this.btnClose.Location = new System.Drawing.Point(875, 10);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(95, 28);
             this.btnClose.TabIndex = 2;
             this.btnClose.Text = "Kapat";
-            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.UseVisualStyleBackColor = false;
             // 
             // grpUserScores
             // 

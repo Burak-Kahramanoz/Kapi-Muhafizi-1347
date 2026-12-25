@@ -1,4 +1,4 @@
-namespace KapiMuhafizi.Forms
+﻿namespace KapiMuhafizi.Forms
 {
     partial class SettingsForm
     {

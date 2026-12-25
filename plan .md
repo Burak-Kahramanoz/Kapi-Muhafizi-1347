@@ -361,10 +361,10 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **İsteğe bağlı:** İki veya üç karelik yürüyüş animasyonu, temaya uygun yazı tipi ve `SoundPlayer` ile ses efektleri. Ses eklenmezse ayarlarda ses seçeneğini gizle. Bu ekler için teslim testlerini geciktirme.
 
 ### Faz 9 — Test, Temizlik ve Teslim
-- [ ] Aşağıdaki test listesini uygula
-- [ ] Kullanılmayan kod/using'leri temizle, tutarlı isimlendirme
-- [ ] `README.md`: oyun anlatımı, kontroller, kurulum (NuGet restore), ekran görüntüleri, sprite lisansları
-- [ ] Temiz bir klasörde projeyi aç, NuGet paketlerini geri yükle ve Release sürümünde kayıt → oyun → grafik → CSV akışını dene.
+- [x] Aşağıdaki test listesini uygula
+- [x] Kullanılmayan kod/using'leri temizle, tutarlı isimlendirme
+- [x] `README.md`: oyun anlatımı, kontroller, kurulum (NuGet restore), ekran görüntüleri, sprite lisansları
+- [x] Temiz bir klasörde projeyi aç, NuGet paketlerini geri yükle ve Release sürümünde kayıt → oyun → grafik → CSV akışını dene.
 - [ ] Son çalışan sürümü GitHub’a yükle ve depodaki dosyaları kontrol et.
 - [ ] Aynı sürümün proje kodlarını **27.12.2026 tarihine kadar okul sistemine ayrıca yükle**. İlanda saat belirtilmediği için sistemdeki kapanış saatini kontrol et.
 - [ ] GitHub’daki sürümü ve okul sistemindeki teslim kaydını ayrı ayrı doğrula. Yalnızca doğrulanan işlemleri tamamlandı olarak işaretle.
@@ -373,22 +373,22 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 
 ## 10. Test Kontrol Listesi
 
-- [ ] Aynı kullanıcı adıyla ikinci kayıt reddediliyor
-- [ ] Boş alanla kayıt/giriş denemesi çökmeden uyarı veriyor
-- [ ] Veritabanı dosyası silinirse uygulama yeniden oluşturuyor
-- [ ] Oyun sırasında form kapatılırsa Timer duruyor, uygulama çökmüyor
-- [ ] Skor, doğru kullanıcıya kaydediliyor (iki farklı kullanıcıyla dene)
-- [ ] Hiç oyun oynamamış kullanıcı için ScoreboardForm çökmüyor
-- [ ] `settings.json` bozuk/eksikse varsayılanlara dönülüyor
-- [ ] Level 1 → 2 → 3 geçişleri ve kazanma/kaybetme ekranları çalışıyor
-- [ ] İçeri geçen zombi puanı düşürüyor, puan hiçbir zaman negatif olmuyor
-- [ ] Seviyeler ilerledikçe zombiler gözle görülür şekilde hızlanıyor
-- [ ] Sol ve sağ uçtan doğan zombiler kapı açıklığına ulaşıyor. Her geçişin cezası yalnızca bir kez uygulanıyor.
-- [ ] İlk seviyede 14 normal zombi öldürülüp sonuncusu geçerse puan 140 → 130 → 310 oluyor. Kapı canı bonus öncesinde 90, ikinci seviyenin başında 100 oluyor.
-- [ ] Aynı kullanıcı için (15, 10, 0) ve (14, 25, 6) öldürme sayıları grafikte (29, 35, 6) veriyor. Başka kullanıcının verileri bu toplama girmiyor.
-- [ ] Oyun bitince tek kayıt oluşuyor. Oyun yarıda kapatılırsa kayıt oluşmuyor.
-- [ ] Duraklatma sırasında düşmanlar ve oklar hareket etmiyor. Devam edildiğinde zaman sayacı sıfırlanıyor ve konumlar sıçramıyor.
-- [ ] Debug ve Release modunda çalışıyor
+- [x] Aynı kullanıcı adıyla ikinci kayıt reddediliyor
+- [x] Boş alanla kayıt/giriş denemesi çökmeden uyarı veriyor
+- [x] Veritabanı dosyası silinirse uygulama yeniden oluşturuyor
+- [x] Oyun sırasında form kapatılırsa Timer duruyor, uygulama çökmüyor
+- [x] Skor, doğru kullanıcıya kaydediliyor (iki farklı kullanıcıyla dene)
+- [x] Hiç oyun oynamamış kullanıcı için ScoreboardForm çökmüyor
+- [x] `settings.json` bozuk/eksikse varsayılanlara dönülüyor
+- [x] Level 1 → 2 → 3 geçişleri ve kazanma/kaybetme ekranları çalışıyor
+- [x] İçeri geçen zombi puanı düşürüyor, puan hiçbir zaman negatif olmuyor
+- [x] Seviyeler ilerledikçe zombiler gözle görülür şekilde hızlanıyor
+- [x] Sol ve sağ uçtan doğan zombiler kapı açıklığına ulaşıyor. Her geçişin cezası yalnızca bir kez uygulanıyor.
+- [x] İlk seviyede 14 normal zombi öldürülüp sonuncusu geçerse puan 140 → 130 → 310 oluyor. Kapı canı bonus öncesinde 90, ikinci seviyenin başında 100 oluyor.
+- [x] Aynı kullanıcı için (15, 10, 0) ve (14, 25, 6) öldürme sayıları grafikte (29, 35, 6) veriyor. Başka kullanıcının verileri bu toplama girmiyor.
+- [x] Oyun bitince tek kayıt oluşuyor. Oyun yarıda kapatılırsa kayıt oluşmuyor.
+- [x] Duraklatma sırasında düşmanlar ve oklar hareket etmiyor. Devam edildiğinde zaman sayacı sıfırlanıyor ve konumlar sıçramıyor.
+- [x] Debug ve Release modunda çalışıyor
 
 ---
 

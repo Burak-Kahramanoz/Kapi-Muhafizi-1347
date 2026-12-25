@@ -1,4 +1,4 @@
-namespace KapiMuhafizi.Game
+﻿namespace KapiMuhafizi.Game
 {
     /// <summary>Muhafızın kullanabildiği silahlar.</summary>
     public enum WeaponType
