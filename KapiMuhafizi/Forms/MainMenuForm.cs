@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using KapiMuhafizi.Data;
 using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Forms
@@ -32,7 +33,30 @@ namespace KapiMuhafizi.Forms
         {
             using (var gameForm = new GameForm(currentUser, settings))
             {
-                gameForm.ShowDialog(this);
+                DialogResult dialogResult = gameForm.ShowDialog(this);
+
+                // Skoru yalnızca tamamlanmış oyunlarda (DialogResult.OK ve Result doluysa) kaydet
+                if (dialogResult == DialogResult.OK && gameForm.Result != null)
+                {
+                    GameResult result = gameForm.Result;
+                    result.UserId = currentUser.Id;
+                    result.Username = currentUser.Username;
+
+                    try
+                    {
+                        ScoreRepository.Save(result);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, "Skor veritabanına kaydedilemedi:\n" + ex.Message,
+                            "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                    string outcome = result.Won ? "Kale Kurtuldu!" : "Kapı Düştü!";
+                    lblLastResult.Text = string.Format(
+                        "Son Oyun: {0} | Seviye: {1} | Puan: {2} | Öldürülen: {3} | İçeri Geçen: {4}",
+                        outcome, result.Level, result.Score, result.ZombiesKilled, result.ZombiesPassed);
+                }
             }
         }
 

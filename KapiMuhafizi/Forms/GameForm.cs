@@ -187,6 +187,26 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
+            // P veya Esc ile oyunu duraklat / devam ettir
+            if (e.KeyCode == Keys.P || e.KeyCode == Keys.Escape)
+            {
+                TogglePause();
+                return;
+            }
+
+            if (engine.IsPaused)
+            {
+                return;
+            }
+
+            // Ara ekrandayken Enter veya Space ile hemen seviyeye başla
+            if (engine.IsInLevelTransition && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space))
+            {
+                engine.SkipLevelTransition();
+                Invalidate();
+                return;
+            }
+
             // 1: Kılıç, 2: Ok silah seçimi
             if (e.KeyCode == Keys.D1 || e.KeyCode == Keys.NumPad1)
             {
@@ -270,6 +290,16 @@ namespace KapiMuhafizi.Forms
 
             if (engine != null)
             {
+                if (engine.IsPaused)
+                {
+                    return;
+                }
+                if (engine.IsInLevelTransition)
+                {
+                    engine.SkipLevelTransition();
+                    Invalidate();
+                    return;
+                }
                 isAttackMouseDown = true;
                 engine.UpdateAim(e.X, e.Y - HudHeight);
                 engine.TryAttack();
@@ -284,6 +314,31 @@ namespace KapiMuhafizi.Forms
                 isAttackMouseDown = false;
             }
             base.OnMouseUp(e);
+        }
+
+        private void TogglePause()
+        {
+            if (engine == null || Result != null)
+            {
+                return;
+            }
+
+            if (!engine.IsPaused)
+            {
+                isAttackMouseDown = false;
+                engine.SetPaused(true);
+                gameTimer.Stop();
+                stopwatch.Stop();
+            }
+            else
+            {
+                engine.SetPaused(false);
+                // Devam edildiğinde zaman sayacını sıfırla ki konumlar sıçramasın
+                stopwatch.Restart();
+                gameTimer.Start();
+            }
+
+            Invalidate();
         }
 
         private void CloseWithResult()
@@ -349,6 +404,14 @@ namespace KapiMuhafizi.Forms
                 if (Result != null)
                 {
                     DrawGameOverOverlay(g, Result);
+                }
+                else if (engine.IsPaused)
+                {
+                    DrawPauseOverlay(g);
+                }
+                else if (engine.IsInLevelTransition)
+                {
+                    DrawLevelTransitionOverlay(g, engine.CurrentLevel, engine.LastLevelBonus);
                 }
             }
 
@@ -506,6 +569,57 @@ namespace KapiMuhafizi.Forms
                 g.DrawString(stats, infoFont, textBrush, LevelConfig.ArenaWidth / 2f, box.Y + 72, centerFormat);
                 g.DrawString("Ana menüye dönmek için tıklayın veya Enter tuşuna basın.",
                     hintFont, hintBrush, LevelConfig.ArenaWidth / 2f, box.Bottom - 34, centerFormat);
+            }
+        }
+
+        private static void DrawLevelTransitionOverlay(Graphics g, LevelConfig level, int bonus)
+        {
+            using (var dimBrush = new SolidBrush(Color.FromArgb(145, 18, 15, 14)))
+            using (var boxBrush = new SolidBrush(Color.FromArgb(46, 38, 34)))
+            using (var borderPen = new Pen(Color.FromArgb(240, 200, 90), 2f))
+            using (var titleFont = new Font("Consolas", 20F, FontStyle.Bold))
+            using (var infoFont = new Font("Segoe UI", 11F, FontStyle.Regular))
+            using (var titleBrush = new SolidBrush(Color.FromArgb(240, 200, 90)))
+            using (var textBrush = new SolidBrush(Color.White))
+            using (var centerFormat = new StringFormat { Alignment = StringAlignment.Center })
+            {
+                g.FillRectangle(dimBrush, 0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight);
+
+                var box = new Rectangle(190, 205, 420, 175);
+                g.FillRectangle(boxBrush, box);
+                g.DrawRectangle(borderPen, box);
+
+                string title = "Level " + level.LevelNumber + ": " + level.Name;
+                string detail =
+                    "Önceki Seviye Kapı Bonusu: +" + bonus + " puan\n" +
+                    "Kapı Canı Yenilendi: 100 / 100\n" +
+                    "Zombi Sayısı: " + level.TotalZombies + " (Hız: " + level.SpeedMultiplier.ToString("0.0") + "x)";
+
+                g.DrawString(title, titleFont, titleBrush, LevelConfig.ArenaWidth / 2f, box.Y + 22, centerFormat);
+                g.DrawString(detail, infoFont, textBrush, LevelConfig.ArenaWidth / 2f, box.Y + 72, centerFormat);
+            }
+        }
+
+        private static void DrawPauseOverlay(Graphics g)
+        {
+            using (var dimBrush = new SolidBrush(Color.FromArgb(155, 18, 15, 14)))
+            using (var boxBrush = new SolidBrush(Color.FromArgb(46, 38, 34)))
+            using (var borderPen = new Pen(Color.FromArgb(240, 200, 90), 2f))
+            using (var titleFont = new Font("Consolas", 20F, FontStyle.Bold))
+            using (var infoFont = new Font("Segoe UI", 10.5F, FontStyle.Regular))
+            using (var titleBrush = new SolidBrush(Color.FromArgb(240, 200, 90)))
+            using (var textBrush = new SolidBrush(Color.Gainsboro))
+            using (var centerFormat = new StringFormat { Alignment = StringAlignment.Center })
+            {
+                g.FillRectangle(dimBrush, 0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight);
+
+                var box = new Rectangle(220, 225, 360, 130);
+                g.FillRectangle(boxBrush, box);
+                g.DrawRectangle(borderPen, box);
+
+                g.DrawString("OYUN DURAKLATILDI", titleFont, titleBrush, LevelConfig.ArenaWidth / 2f, box.Y + 26, centerFormat);
+                g.DrawString("Devam etmek için P veya Esc tuşuna basın.",
+                    infoFont, textBrush, LevelConfig.ArenaWidth / 2f, box.Y + 76, centerFormat);
             }
         }
     }

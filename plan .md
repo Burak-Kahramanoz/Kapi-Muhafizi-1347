@@ -332,13 +332,13 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** İki silah da zombileri öldürüyor, bekleme süreleri çalışıyor ve ilk seviye kazanılabiliyor.
 
 ### Faz 6 — Level 2, Level 3, Puan ve Sonuç Kaydı
-- [ ] Level geçişi: her level sonunda ara ekran ("Level 2: Orman Yolu" gibi), kapı canı 100'e sıfırlanır
-- [ ] Hızlı zombi tipi (Level 2'den itibaren)
-- [ ] Hız çarpanı level'a göre artıyor (1.0x → 1.3x → 1.6x)
-- [ ] Puan sistemi: kazanma, kaybetme, level bonusu
-- [ ] Duraklatma (`P`/`Esc`)
-- [ ] Oyun bitince `GameResult` oluştur, `GameForm.Result` ile geri döndür
-- [ ] `ScoreRepository.Save` ile skoru DB'ye yaz; MainMenu sonucu MessageBox/etiketle gösterir
+- [x] Level geçişi: her level sonunda ara ekran ("Level 2: Orman Yolu" gibi), kapı canı 100'e sıfırlanır
+- [x] Hızlı zombi tipi (Level 2'den itibaren)
+- [x] Hız çarpanı level'a göre artıyor (1.0x → 1.3x → 1.6x)
+- [x] Puan sistemi: kazanma, kaybetme, level bonusu
+- [x] Duraklatma (`P`/`Esc`)
+- [x] Oyun bitince `GameResult` oluştur, `GameForm.Result` ile geri döndür
+- [x] `ScoreRepository.Save` ile skoru DB'ye yaz; MainMenu sonucu MessageBox/etiketle gösterir
 
 **Kabul:** 3 level da oynanıyor, skor DB'ye yazılıyor, kullanıcıya ait kayıtlar doğru UserId ile duruyor.
 

@@ -27,6 +27,8 @@ namespace KapiMuhafizi.Game
         public const int FastGateDamage = 15;
 
         public const int DefaultGateHp = 100;
+        public const int MaxLevel = 3;
+        public const float LevelTransitionDurationSec = 2.0f;
 
         // Silah sabitleri (Bölüm 6.3)
         public const int SwordDamage = 2;

@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Data\ScoreRepository.cs" />
     <Compile Include="Data\UserRepository.cs" />
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
