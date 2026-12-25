@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using KapiMuhafizi.Data;
 using KapiMuhafizi.Models;
+using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Forms
 {
@@ -25,7 +26,7 @@ namespace KapiMuhafizi.Forms
         public MainMenuForm(User user) : this()
         {
             currentUser = user;
-            settings = new AppSettings();
+            settings = SettingsService.Load();
             lblWelcome.Text = "Hoş geldin, " + user.Username + "!";
         }
 
@@ -70,8 +71,7 @@ namespace KapiMuhafizi.Forms
 
         private void menuExportCsv_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(this, "CSV dışa aktarma henüz hazır değil.", "CSV'ye Aktar",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            CsvExporter.ExportUserScoresWithDialog(this, currentUser);
         }
 
         private void Settings_Click(object sender, EventArgs e)
@@ -81,6 +81,15 @@ namespace KapiMuhafizi.Forms
                 if (settingsForm.ShowDialog(this) == DialogResult.OK)
                 {
                     settings = settingsForm.Settings;
+                    try
+                    {
+                        SettingsService.Save(settings);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, "Ayarlar kaydedilirken hata oluştu:\n" + ex.Message,
+                            "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }

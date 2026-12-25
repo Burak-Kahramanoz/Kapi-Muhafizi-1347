@@ -84,6 +84,7 @@ namespace KapiMuhafizi.Forms
             this.chkSound.TabIndex = 4;
             this.chkSound.Text = "Ses efektleri açık";
             this.chkSound.UseVisualStyleBackColor = true;
+            this.chkSound.Visible = false;
             // 
             // btnSave
             // 

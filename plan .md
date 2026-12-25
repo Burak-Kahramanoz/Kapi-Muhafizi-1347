@@ -343,11 +343,11 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** 3 level da oynanıyor, skor DB'ye yazılıyor, kullanıcıya ait kayıtlar doğru UserId ile duruyor.
 
 ### Faz 7 — Skor Tablosu, Chart, Dosyalama ve Ayarlar
-- [ ] `ScoreboardForm`: `DataGridView` (kullanıcının skorları + genel en yüksek 10)
-- [ ] Çizgi ve sütun Chart (Bölüm 8)
-- [ ] CSV dışa aktarma (`SaveFileDialog`)
-- [ ] `SettingsService` + `SettingsForm` + `settings.json`
-- [ ] Ayarlar oyuna yansıyor (örn. başlangıç silahı, zorluk çarpanı)
+- [x] `ScoreboardForm`: `DataGridView` (kullanıcının skorları + genel en yüksek 10)
+- [x] Çizgi ve sütun Chart (Bölüm 8)
+- [x] CSV dışa aktarma (`SaveFileDialog`)
+- [x] `SettingsService` + `SettingsForm` + `settings.json`
+- [x] Ayarlar oyuna yansıyor (örn. başlangıç silahı, zorluk çarpanı)
 
 **Kabul:** Grafikler gerçek verilerle çiziliyor, CSV Excel'de düzgün açılıyor, ayarlar uygulama yeniden açılınca korunuyor.
 

@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using KapiMuhafizi.Data;
 using KapiMuhafizi.Models;
+using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Forms
 {
@@ -23,7 +24,21 @@ namespace KapiMuhafizi.Forms
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-            txtUsername.Focus();
+            if (DesignMode)
+            {
+                return;
+            }
+
+            AppSettings saved = SettingsService.Load();
+            if (!string.IsNullOrWhiteSpace(saved.LastUsername))
+            {
+                txtUsername.Text = saved.LastUsername;
+                txtPassword.Focus();
+            }
+            else
+            {
+                txtUsername.Focus();
+            }
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -51,6 +66,18 @@ namespace KapiMuhafizi.Forms
                     txtPassword.SelectAll();
                     txtPassword.Focus();
                     return;
+                }
+
+                // Son giriş yapan kullanıcı adını settings.json içinde hatırla
+                AppSettings currentSettings = SettingsService.Load();
+                currentSettings.LastUsername = user.Username;
+                try
+                {
+                    SettingsService.Save(currentSettings);
+                }
+                catch
+                {
+                    // Ayar yazılamasa bile girişin tamamlanmasına izin ver
                 }
 
                 LoggedInUser = user;
