@@ -325,9 +325,9 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 **Kabul:** Saldırı olmadan zombiler kapıya ulaşıyor ve kapı yıkılınca oyun duruyor. Kazanma testi silahlar eklendikten sonra yapılır.
 
 ### Faz 5 — Silahlar
-- [ ] Kılıç saldırısı (alan hasarı, cooldown, kısa görsel efekt)
-- [ ] Ok (projectile, fareye doğru, çarpışma, ekran dışı temizleme)
-- [ ] `1` / `2` ile silah değişimi, HUD'da seçili silah
+- [x] Kılıç saldırısı (alan hasarı, cooldown, kısa görsel efekt)
+- [x] Ok (projectile, fareye doğru, çarpışma, ekran dışı temizleme)
+- [x] `1` / `2` ile silah değişimi, HUD'da seçili silah
 
 **Kabul:** İki silah da zombileri öldürüyor, bekleme süreleri çalışıyor ve ilk seviye kazanılabiliyor.
 

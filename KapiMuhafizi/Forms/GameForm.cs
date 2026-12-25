@@ -23,6 +23,7 @@ namespace KapiMuhafizi.Forms
         private GameEngine engine;
         private int displayedGateHp = LevelConfig.DefaultGateHp;
         private int lastRemainingCount = -1;
+        private bool isAttackMouseDown;
 
         /// <summary>Oyun tamamlanınca dolar; yarıda kalırsa null kalır.</summary>
         public GameResult Result { get; private set; }
@@ -114,7 +115,7 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
-            string weaponName = engine.Player.SelectedWeapon == WeaponType.Bow ? "Ok" : "Kılıç";
+            string weaponName = engine.Player.SelectedWeapon == WeaponType.Bow ? "Ok [2]" : "Kılıç [1]";
             lblWeapon.Text = "Silah: " + weaponName;
         }
 
@@ -153,6 +154,10 @@ namespace KapiMuhafizi.Forms
             stopwatch.Restart();
 
             engine.Update(dt);
+            if (isAttackMouseDown && Result == null)
+            {
+                engine.TryAttack();
+            }
             UpdateRemainingHud();
             Invalidate();
         }
@@ -179,6 +184,20 @@ namespace KapiMuhafizi.Forms
             if (Result != null && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space || e.KeyCode == Keys.Escape))
             {
                 CloseWithResult();
+                return;
+            }
+
+            // 1: Kılıç, 2: Ok silah seçimi
+            if (e.KeyCode == Keys.D1 || e.KeyCode == Keys.NumPad1)
+            {
+                engine.SelectWeapon(WeaponType.Sword);
+                UpdateWeaponHud();
+                return;
+            }
+            if (e.KeyCode == Keys.D2 || e.KeyCode == Keys.NumPad2)
+            {
+                engine.SelectWeapon(WeaponType.Bow);
+                UpdateWeaponHud();
                 return;
             }
 
@@ -238,10 +257,33 @@ namespace KapiMuhafizi.Forms
 
         private void GameForm_MouseDown(object sender, MouseEventArgs e)
         {
-            if (Result != null && e.Button == MouseButtons.Left)
+            if (e.Button != MouseButtons.Left)
+            {
+                return;
+            }
+
+            if (Result != null)
             {
                 CloseWithResult();
+                return;
             }
+
+            if (engine != null)
+            {
+                isAttackMouseDown = true;
+                engine.UpdateAim(e.X, e.Y - HudHeight);
+                engine.TryAttack();
+                Invalidate();
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                isAttackMouseDown = false;
+            }
+            base.OnMouseUp(e);
         }
 
         private void CloseWithResult()
@@ -300,6 +342,8 @@ namespace KapiMuhafizi.Forms
             {
                 DrawGateAndWalls(g, engine.Gate);
                 DrawZombies(g);
+                DrawArrows(g);
+                DrawSwordEffect(g);
                 DrawPlayer(g, engine.Player);
 
                 if (Result != null)
@@ -388,6 +432,44 @@ namespace KapiMuhafizi.Forms
                 float tipX = player.X + (float)Math.Cos(player.AimAngle) * 26f;
                 float tipY = player.Y + (float)Math.Sin(player.AimAngle) * 26f;
                 g.DrawLine(aimPen, player.X, player.Y, tipX, tipY);
+            }
+        }
+
+        private void DrawArrows(Graphics g)
+        {
+            using (var shaftPen = new Pen(Color.FromArgb(228, 198, 138), 2.5f))
+            using (var tipBrush = new SolidBrush(Color.FromArgb(220, 226, 232)))
+            {
+                foreach (Arrow arrow in engine.Arrows)
+                {
+                    float dx = (float)Math.Cos(arrow.Angle);
+                    float dy = (float)Math.Sin(arrow.Angle);
+                    float tailX = arrow.X - dx * 9f;
+                    float tailY = arrow.Y - dy * 9f;
+                    float headX = arrow.X + dx * 6f;
+                    float headY = arrow.Y + dy * 6f;
+
+                    g.DrawLine(shaftPen, tailX, tailY, headX, headY);
+                    g.FillRectangle(tipBrush, headX - 2f, headY - 2f, 4f, 4f);
+                }
+            }
+        }
+
+        private void DrawSwordEffect(Graphics g)
+        {
+            if (!engine.IsSwordEffectActive)
+            {
+                return;
+            }
+
+            Rectangle box = engine.LastSwordHitBox;
+            float deg = (float)(engine.LastSwordAngle * 180.0 / Math.PI);
+
+            using (var areaBrush = new SolidBrush(Color.FromArgb(65, 240, 230, 170)))
+            using (var arcPen = new Pen(Color.FromArgb(230, 245, 245, 220), 3.5f))
+            {
+                g.FillRectangle(areaBrush, box);
+                g.DrawArc(arcPen, box.X + 4, box.Y + 4, box.Width - 8, box.Height - 8, deg - 55f, 110f);
             }
         }
 

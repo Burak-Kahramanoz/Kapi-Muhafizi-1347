@@ -75,6 +75,7 @@
     <Compile Include="Forms\SettingsForm.Designer.cs">
       <DependentUpon>SettingsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Game\Arrow.cs" />
     <Compile Include="Game\GameEngine.cs" />
     <Compile Include="Game\Gate.cs" />
     <Compile Include="Game\LevelConfig.cs" />

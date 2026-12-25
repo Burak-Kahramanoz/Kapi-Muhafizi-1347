@@ -28,6 +28,17 @@ namespace KapiMuhafizi.Game
 
         public const int DefaultGateHp = 100;
 
+        // Silah sabitleri (Bölüm 6.3)
+        public const int SwordDamage = 2;
+        public const float SwordCooldownSec = 0.4f;     // 400 ms
+        public const float SwordEffectDurationSec = 0.16f;
+        public const float SwordRangeOffset = 34f;
+        public const int SwordBoxSize = 58;
+
+        public const int BowDamage = 1;
+        public const float BowCooldownSec = 0.6f;       // 600 ms
+        public const float ArrowSpeed = 460f;
+
         public int LevelNumber { get; private set; }
         public string Name { get; private set; }
         public int TotalZombies { get; private set; }
