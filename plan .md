@@ -291,18 +291,18 @@ Veriler `ScoreRepository` üzerinden SQLite'tan çekilir. Veri yoksa grafik boş
 ## 9. Geliştirme Fazları (Sırayla Uygula)
 
 ### Faz 1 — İskelet ve Proje Kurulumu
-- [ ] `KapiMuhafizi` adıyla WinForms (.NET Framework 4.8) çözümü oluştur
-- [ ] Bölüm 3'teki klasör yapısını kur
-- [ ] `System.Data.SQLite.Core` NuGet paketini ekle
-- [ ] `.gitignore` ekle ve ilk commit'i at
+- [x] `KapiMuhafizi` adıyla WinForms (.NET Framework 4.8) çözümü oluştur
+- [x] Bölüm 3'teki klasör yapısını kur
+- [x] `System.Data.SQLite.Core` NuGet paketini ekle
+- [x] `.gitignore` ekle ve ilk commit'i at
 
 **Kabul:** Proje boş formla derlenip açılıyor.
 
 ### Faz 2 — Veritabanı ve Kayıt/Giriş
-- [ ] `DatabaseHelper`: DB ve tabloları otomatik oluştur
-- [ ] `PasswordHasher`: kullanıcı başına rastgele salt üret, PBKDF2-HMAC-SHA256 ile parola özeti oluştur ve girişte doğrula. Yineleme sayısını özetle birlikte sakla
-- [ ] `UserRepository`: `Register`, `Login`, `UsernameExists` (parametreli sorgular)
-- [ ] `LoginForm`: kullanıcı adı/şifre alanları, Giriş + Kayıt butonları, doğrulama mesajları (boş alan, kısa şifre, kullanıcı adı alınmış, yanlış şifre)
+- [x] `DatabaseHelper`: DB ve tabloları otomatik oluştur
+- [x] `PasswordHasher`: kullanıcı başına rastgele salt üret, PBKDF2-HMAC-SHA256 ile parola özeti oluştur ve girişte doğrula. Yineleme sayısını özetle birlikte sakla
+- [x] `UserRepository`: `Register`, `Login`, `UsernameExists` (parametreli sorgular)
+- [x] `LoginForm`: kullanıcı adı/şifre alanları, Giriş + Kayıt butonları, doğrulama mesajları (boş alan, kısa şifre, kullanıcı adı alınmış, yanlış şifre)
 
 **Kabul:** Yeni kullanıcı kaydolup giriş yapabiliyor; yanlış şifre reddediliyor; DB dosyasında şifre düz metin görünmüyor.
 

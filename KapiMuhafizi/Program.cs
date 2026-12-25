@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using KapiMuhafizi.Data;
 using KapiMuhafizi.Forms;
 
 namespace KapiMuhafizi
@@ -14,7 +15,26 @@ namespace KapiMuhafizi
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new LoginForm());
+
+            // Veritabanı yoksa oluştur.
+            try
+            {
+                DatabaseHelper.Initialize();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Veritabanı açılamadı:\n" + ex.Message, "Hata",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using (var loginForm = new LoginForm())
+            {
+                if (loginForm.ShowDialog() == DialogResult.OK)
+                {
+                    MessageBox.Show("Hoş geldin, " + loginForm.LoggedInUser.Username + "!", "Giriş");
+                }
+            }
         }
     }
 }
