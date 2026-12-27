@@ -8,17 +8,12 @@ namespace KapiMuhafizi
 {
     internal static class Program
     {
-        /// <summary>
-        /// Uygulamanın giriş noktası.
-        /// Akış: LoginForm → MainMenuForm. "Çıkış Yap" seçilirse tekrar LoginForm açılır.
-        /// </summary>
         [STAThread]
         private static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Veritabanı yoksa oluştur.
             try
             {
                 DatabaseHelper.Initialize();
@@ -30,6 +25,7 @@ namespace KapiMuhafizi
                 return;
             }
 
+            // Çıkış Yap seçildiğinde tekrar giriş ekranına dönebilmek için döngü
             while (true)
             {
                 User user;
@@ -37,18 +33,17 @@ namespace KapiMuhafizi
                 {
                     if (loginForm.ShowDialog() != DialogResult.OK)
                     {
-                        return; // Giriş penceresi kapatıldı: uygulamadan çık.
+                        return;
                     }
                     user = loginForm.LoggedInUser;
                 }
 
-                // Kullanıcı nesnesi ana menüye kurucu (constructor) ile aktarılır.
                 using (var mainMenu = new MainMenuForm(user))
                 {
                     mainMenu.ShowDialog();
                     if (!mainMenu.LogoutRequested)
                     {
-                        return; // "Çıkış" seçildi: uygulamayı kapat.
+                        return;
                     }
                 }
             }

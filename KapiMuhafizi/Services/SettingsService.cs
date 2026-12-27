@@ -7,10 +7,7 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Services
 {
-    /// <summary>
-    /// Uygulama klasöründeki settings.json dosyasını DataContractJsonSerializer ile okur ve yazar.
-    /// Dosya eksik ya da bozuksa çökmeden varsayılan ayarlara döner.
-    /// </summary>
+    // settings.json okuma ve yazma işlemleri
     public static class SettingsService
     {
         public const string SettingsFileName = "settings.json";
@@ -20,9 +17,6 @@ namespace KapiMuhafizi.Services
             get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, SettingsFileName); }
         }
 
-        /// <summary>
-        /// Ayarları settings.json dosyasından okur. Dosya yoksa veya bozuksa varsayılanları oluşturur.
-        /// </summary>
         public static AppSettings Load()
         {
             try
@@ -42,7 +36,6 @@ namespace KapiMuhafizi.Services
                     return defaults;
                 }
 
-                // UTF-8 BOM varsa atla
                 int offset = (jsonBytes.Length >= 3 &&
                               jsonBytes[0] == 0xEF &&
                               jsonBytes[1] == 0xBB &&
@@ -65,14 +58,13 @@ namespace KapiMuhafizi.Services
             }
             catch
             {
-                // Dosya bozuksa çökmeden varsayılanlara dön ve dosyayı onar
+                // Dosya bozuksa varsayılan ayarlara dön
                 var fallback = new AppSettings();
                 TrySaveQuietly(fallback);
                 return fallback;
             }
         }
 
-        /// <summary>Verilen ayarları girintili UTF-8 JSON olarak settings.json dosyasına yazar.</summary>
         public static void Save(AppSettings settings)
         {
             if (settings == null)
@@ -98,7 +90,6 @@ namespace KapiMuhafizi.Services
             }
             catch
             {
-                // Salt okunur klasör gibi durumlarda uygulamanın açılışını engelleme
             }
         }
     }

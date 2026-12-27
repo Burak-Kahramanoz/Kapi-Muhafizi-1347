@@ -3,16 +3,12 @@ using System.Drawing;
 
 namespace KapiMuhafizi.Game
 {
-    /// <summary>Zombi türleri.</summary>
     public enum ZombieType
     {
         Normal,
         Fast
     }
 
-    /// <summary>
-    /// Üst kenardan doğup kapı açıklığındaki sabit hedefine yürüyen zombi.
-    /// </summary>
     public class Zombie
     {
         public const int DefaultSize = 28;
@@ -46,7 +42,6 @@ namespace KapiMuhafizi.Game
             }
         }
 
-        /// <summary>Hedef noktaya kalan Öklid mesafesi.</summary>
         public float RemainingDistance
         {
             get
@@ -86,10 +81,7 @@ namespace KapiMuhafizi.Game
             Hp = MaxHp;
         }
 
-        /// <summary>
-        /// Hedefe kalan mesafeyi hesaplar; yön vektörünü normalize ederek
-        /// min(hız * dt, kalan mesafe) kadar ilerler.
-        /// </summary>
+        // Çapraz yürüyüşte hız değişmesin diye yön vektörünü normalize ederek ilerletir
         public void Update(float dt)
         {
             float dx = TargetX - X;
@@ -106,7 +98,6 @@ namespace KapiMuhafizi.Game
             Y += (dy / distance) * step;
         }
 
-        /// <summary>Zombiye hasar uygular.</summary>
         public void TakeDamage(int damage)
         {
             if (damage <= 0)

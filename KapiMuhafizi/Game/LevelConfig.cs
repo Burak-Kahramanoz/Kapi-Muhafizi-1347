@@ -3,23 +3,18 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Game
 {
-    /// <summary>
-    /// Seviye ve denge sabitlerini tek yerde toplar (sihirli sayıları önler).
-    /// </summary>
+    // Seviye ve oyun dengesi sabitleri
     public class LevelConfig
     {
-        // Sabit oyun alanı boyutları (800 x 600 piksel)
         public const int ArenaWidth = 800;
         public const int ArenaHeight = 600;
 
-        // Normal zombi temel değerleri
         public const int NormalZombieHp = 3;
         public const float NormalZombieSpeed = 45f;
         public const int NormalKillScore = 10;
         public const int NormalPassPenalty = 10;
         public const int NormalGateDamage = 10;
 
-        // Hızlı zombi temel değerleri (Level 2 ve 3)
         public const int FastZombieHp = 2;
         public const float FastZombieSpeed = 70f;
         public const int FastKillScore = 20;
@@ -30,15 +25,14 @@ namespace KapiMuhafizi.Game
         public const int MaxLevel = 3;
         public const float LevelTransitionDurationSec = 2.0f;
 
-        // Silah sabitleri (Bölüm 6.3)
         public const int SwordDamage = 2;
-        public const float SwordCooldownSec = 0.4f;     // 400 ms
+        public const float SwordCooldownSec = 0.4f;
         public const float SwordEffectDurationSec = 0.16f;
         public const float SwordRangeOffset = 34f;
         public const int SwordBoxSize = 58;
 
         public const int BowDamage = 1;
-        public const float BowCooldownSec = 0.6f;       // 600 ms
+        public const float BowCooldownSec = 0.6f;
         public const float ArrowSpeed = 460f;
 
         public int LevelNumber { get; private set; }
@@ -61,7 +55,6 @@ namespace KapiMuhafizi.Game
             GateHp = gateHp;
         }
 
-        /// <summary>1, 2 veya 3. seviyenin yapılandırmasını döndürür.</summary>
         public static LevelConfig GetLevel(int levelNumber)
         {
             switch (levelNumber)
@@ -77,7 +70,6 @@ namespace KapiMuhafizi.Game
             }
         }
 
-        /// <summary>Zorluk ayarına göre hız çarpanını döndürür (Kolay: 0,8x, Normal: 1,0x).</summary>
         public static float GetDifficultyMultiplier(Difficulty difficulty)
         {
             return difficulty == Difficulty.Easy ? 0.8f : 1.0f;

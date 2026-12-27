@@ -2,9 +2,6 @@
 
 namespace KapiMuhafizi.Models
 {
-    /// <summary>
-    /// Giriş yapmış kullanıcıyı temsil eder. Şifre bilgisi bu nesnede tutulmaz.
-    /// </summary>
     public class User
     {
         public int Id { get; set; }

@@ -4,24 +4,18 @@ using KapiMuhafizi.Game;
 
 namespace KapiMuhafizi.Models
 {
-    /// <summary>Oyun zorluğu. Zombi hızını çarpan olarak etkiler.</summary>
     public enum Difficulty
     {
-        Easy,   // Kolay: 0,8x
-        Normal  // Normal: 1,0x
+        Easy,
+        Normal
     }
 
-    /// <summary>
-    /// settings.json dosyasında saklanan ayarlar.
-    /// DataContractJsonSerializer ile okunur/yazılır.
-    /// </summary>
     [DataContract]
     public class AppSettings
     {
         [DataMember(Order = 1)]
         public bool SoundOn { get; set; }
 
-        // Enum değerleri dosyada okunabilir metin olarak ("Sword", "Bow") tutulur.
         [IgnoreDataMember]
         public WeaponType StartWeapon { get; set; }
 
@@ -31,6 +25,7 @@ namespace KapiMuhafizi.Models
         [DataMember(Order = 4)]
         public string LastUsername { get; set; }
 
+        // JSON içinde enum değerleri metin olarak ("Sword", "Bow") saklanır
         [DataMember(Name = "StartWeapon", Order = 2)]
         private string StartWeaponText
         {
@@ -60,8 +55,7 @@ namespace KapiMuhafizi.Models
             SetDefaults();
         }
 
-        // Serileştirici kurucuyu çağırmaz; dosyada eksik alan varsa varsayılan değer kalsın diye
-        // okuma başlamadan önce varsayılanlar atanır.
+        // JSON okunurken eksik alan olursa varsayılan değerler korunsun
         [OnDeserializing]
         private void OnDeserializing(StreamingContext context)
         {
@@ -76,7 +70,6 @@ namespace KapiMuhafizi.Models
             LastUsername = "";
         }
 
-        /// <summary>Ayar formunda düzenlemek için kopya oluşturur.</summary>
         public AppSettings Clone()
         {
             return (AppSettings)MemberwiseClone();

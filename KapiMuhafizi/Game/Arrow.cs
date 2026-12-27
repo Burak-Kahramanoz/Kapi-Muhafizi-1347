@@ -3,10 +3,6 @@ using System.Drawing;
 
 namespace KapiMuhafizi.Game
 {
-    /// <summary>
-    /// Muhafızın fırlattığı ok mermisi (projectile).
-    /// Fare yönünde ilerler, ilk çarptığı zombiye hasar verir, ekran dışına çıkınca silinir.
-    /// </summary>
     public class Arrow
     {
         public const int HitBoxSize = 10;
@@ -46,7 +42,6 @@ namespace KapiMuhafizi.Game
             Y += VelocityY * dt;
         }
 
-        /// <summary>Oyun alanı dışına çıktığında temizlenmesi için kontrol.</summary>
         public bool IsOutOfBounds(int arenaWidth, int arenaHeight)
         {
             const float margin = 24f;

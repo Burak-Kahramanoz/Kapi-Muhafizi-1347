@@ -9,14 +9,10 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Services
 {
-    /// <summary>
-    /// Kullanıcının skor geçmişini Excel uyumlu, noktalı virgül ayraçlı ve UTF-8 BOM'lu CSV olarak dışa aktarır.
-    /// </summary>
     public static class CsvExporter
     {
         public const string HeaderLine = "Tarih;Level;Puan;Öldürülen;İçeri Geçen;Kapı Canı;Sonuç";
 
-        /// <summary>Verilen skor listesini belirtilen dosya yoluna UTF-8 (BOM'lu) CSV olarak yazar.</summary>
         public static void ExportToFile(string filePath, IEnumerable<GameResult> scores)
         {
             if (string.IsNullOrWhiteSpace(filePath))
@@ -45,14 +41,11 @@ namespace KapiMuhafizi.Services
                 }
             }
 
-            // Türkçe karakterlerin Excel'de bozulmaması için UTF-8 BOM (true) kullanılır
-            var utf8WithBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true);
+            // Excel'de Türkçe karakterler bozulmasın diye UTF-8 BOM ile yaz
+            var utf8WithBom = new UTF8Encoding(true);
             File.WriteAllText(filePath, sb.ToString(), utf8WithBom);
         }
 
-        /// <summary>
-        /// SaveFileDialog açarak aktif kullanıcının tüm skorlarını CSV dosyasına kaydeder.
-        /// </summary>
         public static void ExportUserScoresWithDialog(IWin32Window owner, User user)
         {
             if (user == null)
@@ -95,7 +88,7 @@ namespace KapiMuhafizi.Services
                 {
                     ExportToFile(dialog.FileName, scores);
                     MessageBox.Show(owner,
-                        scores.Count + " oyun kaydı başarıyla dışa aktarıldı:\n" + dialog.FileName,
+                        scores.Count + " oyun kaydı dışa aktarıldı:\n" + dialog.FileName,
                         "CSV'ye Aktar", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)

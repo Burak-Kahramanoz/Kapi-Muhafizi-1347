@@ -17,8 +17,10 @@ x86/
 packages/
 *.nupkg
 
-# Uygulamanın çalışırken ürettiği dosyalar
+# Çalışma zamanı dosyaları ve yerel plan notları
 *.db
 *.db-journal
 settings.json
 game_log.txt
+plan.md
+plan .md

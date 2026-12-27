@@ -5,10 +5,7 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Game
 {
-    /// <summary>
-    /// Oyun durumunu, 3 seviyeli akışı ve güncelleme döngüsünü yöneten çekirdek motor.
-    /// Form katmanına olaylar (event) aracılığıyla bildirim gönderir.
-    /// </summary>
+    // Oyun akışını, seviyeleri ve çarpışmaları yöneten sınıf
     public class GameEngine
     {
         private readonly User user;
@@ -22,7 +19,6 @@ namespace KapiMuhafizi.Game
         private float swordEffectTimerSec;
         private float levelTransitionTimerSec;
 
-        // Bölüm 5'te tanımlanan zorunlu olaylar
         public event Action<int> ScoreChanged;
         public event Action<int> LevelChanged;
         public event Action<int> GateHealthChanged;
@@ -45,13 +41,11 @@ namespace KapiMuhafizi.Game
         public bool IsGameOver { get; private set; }
         public bool HasWon { get; private set; }
 
-        /// <summary>Yeni seviyeye geçildiğinde ara bilgi ekranının gösterilip gösterilmediği.</summary>
         public bool IsInLevelTransition
         {
             get { return levelTransitionTimerSec > 0f && !IsGameOver; }
         }
 
-        // Kılıç savurma görsel efekti için son vuruş alanı ve açı bilgisi
         public bool IsSwordEffectActive
         {
             get { return swordEffectTimerSec > 0f; }
@@ -59,13 +53,11 @@ namespace KapiMuhafizi.Game
         public Rectangle LastSwordHitBox { get; private set; }
         public float LastSwordAngle { get; private set; }
 
-        // Klavyeden gelen anlık hareket tuş durumları
         public bool MoveUp { get; set; }
         public bool MoveDown { get; set; }
         public bool MoveLeft { get; set; }
         public bool MoveRight { get; set; }
 
-        /// <summary>Mevcut seviyede doğacak + sahnede yürüyen toplam kalan zombi sayısı.</summary>
         public int RemainingZombiesInLevel
         {
             get
@@ -91,7 +83,6 @@ namespace KapiMuhafizi.Game
             Arrows = new List<Arrow>();
         }
 
-        /// <summary>Oyunu 1. seviyeden başlatır ve başlangıç olaylarını tetikler.</summary>
         public void Start()
         {
             Score = 0;
@@ -108,7 +99,7 @@ namespace KapiMuhafizi.Game
             levelTransitionTimerSec = 0f;
 
             Player.ResetPosition();
-            StartLevel(1, showTransitionBanner: false);
+            StartLevel(1, false);
             ScoreChanged?.Invoke(Score);
         }
 
@@ -128,9 +119,7 @@ namespace KapiMuhafizi.Game
             GateHealthChanged?.Invoke(Gate.Hp);
         }
 
-        /// <summary>
-        /// Seviyedeki normal ve hızlı zombi sayılarını tam olarak tutturup sırayı karıştırır.
-        /// </summary>
+        // Seviyedeki normal ve hızlı zombi sayılarını hazırlayıp sırayı karıştırır
         private void BuildSpawnQueue(LevelConfig config)
         {
             spawnQueue.Clear();
@@ -146,7 +135,6 @@ namespace KapiMuhafizi.Game
                 spawnQueue.Add(ZombieType.Fast);
             }
 
-            // Fisher-Yates karıştırması
             for (int i = spawnQueue.Count - 1; i > 0; i--)
             {
                 int swapIndex = rng.Next(i + 1);
@@ -156,7 +144,6 @@ namespace KapiMuhafizi.Game
             }
         }
 
-        /// <summary>Oyunu duraklatır veya devam ettirir.</summary>
         public void SetPaused(bool paused)
         {
             if (IsGameOver)
@@ -173,7 +160,6 @@ namespace KapiMuhafizi.Game
             }
         }
 
-        /// <summary>Seviye geçiş ara ekranını beklemeden hemen başlatır.</summary>
         public void SkipLevelTransition()
         {
             if (IsInLevelTransition)
@@ -182,7 +168,6 @@ namespace KapiMuhafizi.Game
             }
         }
 
-        /// <summary>Fare hareket ettikçe nişan yönünü günceller.</summary>
         public void UpdateAim(float mouseX, float mouseY)
         {
             if (IsGameOver || IsPaused)
@@ -192,7 +177,6 @@ namespace KapiMuhafizi.Game
             Player.AimAt(mouseX, mouseY);
         }
 
-        /// <summary>Aktif silahı değiştirir (1: Kılıç, 2: Ok).</summary>
         public void SelectWeapon(WeaponType weapon)
         {
             if (IsGameOver || IsPaused)
@@ -202,9 +186,6 @@ namespace KapiMuhafizi.Game
             Player.SelectedWeapon = weapon;
         }
 
-        /// <summary>
-        /// Seçili silahla saldırı dener. Duraklatılmışsa, ara ekrandaysa veya cooldown dolmadıysa false döner.
-        /// </summary>
         public bool TryAttack()
         {
             if (IsGameOver || IsPaused || IsInLevelTransition || attackCooldownSec > 0f)
@@ -243,7 +224,7 @@ namespace KapiMuhafizi.Game
             LastSwordAngle = angle;
             swordEffectTimerSec = LevelConfig.SwordEffectDurationSec;
 
-            // Alandaki tüm zombilere kılıç hasarı uygula
+            // Vuruş alanındaki tüm zombilere hasar ver
             for (int i = Zombies.Count - 1; i >= 0; i--)
             {
                 if (Zombies[i].Bounds.IntersectsWith(hitBox))
@@ -266,7 +247,6 @@ namespace KapiMuhafizi.Game
             Arrows.Add(arrow);
         }
 
-        /// <summary>Delta-time (saniye) ile oyun dünyasını bir adım ilerletir.</summary>
         public void Update(float dt)
         {
             if (IsGameOver || IsPaused || dt <= 0f)
@@ -289,7 +269,6 @@ namespace KapiMuhafizi.Game
                 swordEffectTimerSec = Math.Max(0f, swordEffectTimerSec - dt);
             }
 
-            // Seviye geçiş ara ekranı süresince oyuncu yürüyebilir ancak zombi doğmaz
             if (levelTransitionTimerSec > 0f)
             {
                 levelTransitionTimerSec = Math.Max(0f, levelTransitionTimerSec - dt);
@@ -330,7 +309,7 @@ namespace KapiMuhafizi.Game
                     {
                         DamageZombieAt(z, arrow.Damage);
                         Arrows.RemoveAt(i);
-                        break; // Ok yalnızca ilk çarptığı zombiyi vurur
+                        break; // İlk çarptığı zombiye vurup kaybolur
                     }
                 }
             }
@@ -377,20 +356,18 @@ namespace KapiMuhafizi.Game
                 return;
             }
 
-            // Seviyedeki tüm zombiler doğdu ve sahnede zombi kalmadıysa seviye başarıyla bitti
             if (spawnedInLevel >= CurrentLevel.TotalZombies && Zombies.Count == 0)
             {
-                // Kapı canını sıfırlamadan önce bir kez (kalan kapı canı x 2) bonusu ekle
+                // Seviye sonunda kapı canı sıfırlanmadan önce kalan can x 2 bonusu eklenir
                 LastLevelBonus = Gate.Hp * 2;
                 SetScore(Score + LastLevelBonus);
 
                 if (CurrentLevel.LevelNumber < LevelConfig.MaxLevel)
                 {
-                    StartLevel(CurrentLevel.LevelNumber + 1, showTransitionBanner: true);
+                    StartLevel(CurrentLevel.LevelNumber + 1, true);
                 }
                 else
                 {
-                    // 3. seviye de tamamlandı: Kale Kurtuldu!
                     EndGame(true);
                 }
             }
@@ -443,7 +420,6 @@ namespace KapiMuhafizi.Game
                 Zombie zombie = Zombies[i];
                 zombie.Update(dt);
 
-                // Zombi hedefine ulaştıysa veya kapı açıklığıyla kesiştiyse içeri geçmiş sayılır
                 if (zombie.RemainingDistance <= 0f || zombie.Bounds.IntersectsWith(opening))
                 {
                     Zombies.RemoveAt(i);
@@ -453,7 +429,6 @@ namespace KapiMuhafizi.Game
                     Gate.TakeDamage(zombie.GateDamage);
                     GateHealthChanged?.Invoke(Gate.Hp);
 
-                    // Son zombi kapıyı yıkarsa önce yenilgiyi işle ve bonus verme
                     if (Gate.IsDestroyed)
                     {
                         EndGame(false);
@@ -477,7 +452,7 @@ namespace KapiMuhafizi.Game
         {
             if (IsGameOver)
             {
-                return; // GameEnded yalnızca bir kez tetiklenir
+                return;
             }
 
             IsGameOver = true;

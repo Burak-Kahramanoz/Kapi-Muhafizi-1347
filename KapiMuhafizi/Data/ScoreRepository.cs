@@ -6,12 +6,8 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Data
 {
-    /// <summary>
-    /// Scores tablosu işlemleri. Tüm sorgular parametreli, bağlantılar using bloğu içindedir.
-    /// </summary>
     public static class ScoreRepository
     {
-        /// <summary>Tamamlanmış bir oyunun sonucunu tek satır olarak kaydeder.</summary>
         public static void Save(GameResult result)
         {
             if (result == null)
@@ -48,7 +44,6 @@ VALUES
             }
         }
 
-        /// <summary>Kullanıcının tüm oyun kayıtlarını yeniden eskiye doğru döndürür.</summary>
         public static List<GameResult> GetByUser(int userId)
         {
             const string sql = @"
@@ -76,10 +71,7 @@ ORDER BY s.PlayedAt DESC, s.Id DESC;";
             return results;
         }
 
-        /// <summary>
-        /// Çizgi grafik için kullanıcının son N oyununu alır (ORDER BY PlayedAt DESC, Id DESC LIMIT N)
-        /// ve eskiden yeniye doğru sıralı döndürür.
-        /// </summary>
+        // Son 10 oyunu çekip çizgi grafik için eskiden yeniye sıralar
         public static List<GameResult> GetRecentByUserChronological(int userId, int limit = 10)
         {
             const string sql = @"
@@ -107,12 +99,10 @@ LIMIT @limit;";
                 }
             }
 
-            // Grafikte eskiden yeniye göstermek için ters çevir
             results.Reverse();
             return results;
         }
 
-        /// <summary>Tüm kullanıcılar genelinde en yüksek puanlı ilk N oyunu döndürür.</summary>
         public static List<GameResult> GetTopScores(int limit = 10)
         {
             const string sql = @"
@@ -140,10 +130,7 @@ LIMIT @limit;";
             return results;
         }
 
-        /// <summary>
-        /// Sütun grafik için kullanıcının tüm oyunlarındaki seviye bazlı öldürme toplamlarını döndürür.
-        /// Dönen dizi 3 elemanlıdır: [Level1Toplam, Level2Toplam, Level3Toplam].
-        /// </summary>
+        // Sütun grafik için kullanıcının her seviyedeki toplam öldürme sayılarını döndürür
         public static int[] GetTotalKillsByLevel(int userId)
         {
             const string sql = @"

@@ -5,21 +5,15 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Forms
 {
-    /// <summary>
-    /// Ayarlar formu. Gelen ayarların kopyası düzenlenir; "Kaydet" ile DialogResult.OK döner
-    /// ve güncel ayarlar Settings özelliğinden okunur.
-    /// </summary>
     public partial class SettingsForm : Form
     {
         private AppSettings settings;
 
-        /// <summary>Formda düzenlenmiş ayarlar (DialogResult.OK sonrası okunur).</summary>
         public AppSettings Settings
         {
             get { return settings; }
         }
 
-        // Designer için parametresiz kurucu.
         public SettingsForm()
         {
             InitializeComponent();
@@ -27,7 +21,7 @@ namespace KapiMuhafizi.Forms
 
         public SettingsForm(AppSettings currentSettings) : this()
         {
-            // Asıl nesneyi bozmamak için kopya üzerinde çalış; "İptal" denirse değişiklik kaybolur.
+            // İptal edilirse mevcut ayar bozulmasın diye kopya üzerinde çalışılır
             settings = currentSettings.Clone();
 
             cmbStartWeapon.SelectedIndex = settings.StartWeapon == WeaponType.Bow ? 1 : 0;

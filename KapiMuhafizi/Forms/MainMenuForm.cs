@@ -6,18 +6,13 @@ using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Forms
 {
-    /// <summary>
-    /// Ana menü. Giriş yapan kullanıcı kurucu ile gelir; diğer formlara buradan veri aktarılır.
-    /// </summary>
     public partial class MainMenuForm : Form
     {
         private readonly User currentUser;
         private AppSettings settings;
 
-        /// <summary>"Hesap → Çıkış Yap" seçildiyse true olur; Program giriş ekranına döner.</summary>
         public bool LogoutRequested { get; private set; }
 
-        // Designer için parametresiz kurucu: yalnızca arayüzü hazırlar.
         public MainMenuForm()
         {
             InitializeComponent();
@@ -36,7 +31,7 @@ namespace KapiMuhafizi.Forms
             {
                 DialogResult dialogResult = gameForm.ShowDialog(this);
 
-                // Skoru yalnızca tamamlanmış oyunlarda (DialogResult.OK ve Result doluysa) kaydet
+                // Sadece biten oyunları kaydet; yarıda kapatılanları kaydetme
                 if (dialogResult == DialogResult.OK && gameForm.Result != null)
                 {
                     GameResult result = gameForm.Result;

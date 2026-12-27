@@ -6,12 +6,8 @@ using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Data
 {
-    /// <summary>
-    /// Users tablosu işlemleri. Tüm sorgular parametrelidir.
-    /// </summary>
     public static class UserRepository
     {
-        /// <summary>Kullanıcı adı daha önce alınmış mı? (Büyük/küçük harf duyarsız)</summary>
         public static bool UsernameExists(string username)
         {
             using (SQLiteConnection connection = DatabaseHelper.OpenConnection())
@@ -24,9 +20,6 @@ namespace KapiMuhafizi.Data
             }
         }
 
-        /// <summary>
-        /// Yeni kullanıcı kaydeder. Kullanıcı adı alınmışsa false döner.
-        /// </summary>
         public static bool Register(string username, string password)
         {
             if (UsernameExists(username))
@@ -52,9 +45,7 @@ namespace KapiMuhafizi.Data
             return true;
         }
 
-        /// <summary>
-        /// Kullanıcı adı ve şifre doğruysa User nesnesi, değilse null döner.
-        /// </summary>
+        // Giriş bilgileri doğruysa User döndürür, yanlışsa null döner
         public static User Login(string username, string password)
         {
             int id;

@@ -6,15 +6,11 @@ using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Forms
 {
-    /// <summary>
-    /// Kullanıcı girişi ve kaydı. Başarılı girişte LoggedInUser doldurulur ve DialogResult.OK döner.
-    /// </summary>
     public partial class LoginForm : Form
     {
         private const int MinUsernameLength = 3;
         private const int MinPasswordLength = 6;
 
-        /// <summary>Başarılı girişten sonra ana menüye aktarılacak kullanıcı.</summary>
         public User LoggedInUser { get; private set; }
 
         public LoginForm()
@@ -68,7 +64,7 @@ namespace KapiMuhafizi.Forms
                     return;
                 }
 
-                // Son giriş yapan kullanıcı adını settings.json içinde hatırla
+                // Son giriş yapılan kullanıcı adını kaydet
                 AppSettings currentSettings = SettingsService.Load();
                 currentSettings.LastUsername = user.Username;
                 try
@@ -77,7 +73,6 @@ namespace KapiMuhafizi.Forms
                 }
                 catch
                 {
-                    // Ayar yazılamasa bile girişin tamamlanmasına izin ver
                 }
 
                 LoggedInUser = user;
@@ -129,7 +124,6 @@ namespace KapiMuhafizi.Forms
             }
         }
 
-        /// <summary>Boş alan ve uzunluk kontrolleri.</summary>
         private bool ValidateInputs()
         {
             string username = txtUsername.Text.Trim();

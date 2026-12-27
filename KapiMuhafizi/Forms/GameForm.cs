@@ -9,10 +9,6 @@ using KapiMuhafizi.Models;
 
 namespace KapiMuhafizi.Forms
 {
-    /// <summary>
-    /// Oyunun oynandığı form (40 piksel üst HUD + 800x600 piksel sabit oyun alanı).
-    /// Çizim yalnızca Paint olayında, zamanlama Stopwatch delta-time ile yapılır.
-    /// </summary>
     public partial class GameForm : Form
     {
         private const int HudHeight = 40;
@@ -27,10 +23,8 @@ namespace KapiMuhafizi.Forms
         private bool isAttackMouseDown;
         private float animClockSec;
 
-        /// <summary>Oyun tamamlanınca dolar; yarıda kalırsa null kalır.</summary>
         public GameResult Result { get; private set; }
 
-        // Designer için parametresiz kurucu: oyun döngüsünü başlatmaz.
         public GameForm()
         {
             InitializeComponent();
@@ -53,7 +47,6 @@ namespace KapiMuhafizi.Forms
             lblUser.Text = "Muhafız: " + currentUser.Username;
             engine = new GameEngine(currentUser, settings);
 
-            // Oyun başlamadan önce motor olaylarına bir kez abone ol
             SubscribeEngineEvents();
             UpdateWeaponHud();
 
@@ -170,7 +163,7 @@ namespace KapiMuhafizi.Forms
             Invalidate();
         }
 
-        // Yön tuşlarının form tarafından yakalanmasını sağlar
+        // Yön tuşlarını form içinde yakala
         protected override bool IsInputKey(Keys keyData)
         {
             Keys key = keyData & Keys.KeyCode;
@@ -188,14 +181,12 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
-            // Sonuç ekranı açıksa Enter veya Esc ile formu OK sonucuyla kapat
             if (Result != null && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space || e.KeyCode == Keys.Escape))
             {
                 CloseWithResult();
                 return;
             }
 
-            // P veya Esc ile oyunu duraklat / devam ettir
             if (e.KeyCode == Keys.P || e.KeyCode == Keys.Escape)
             {
                 TogglePause();
@@ -207,7 +198,6 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
-            // Ara ekrandayken Enter veya Space ile hemen seviyeye başla
             if (engine.IsInLevelTransition && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space))
             {
                 engine.SkipLevelTransition();
@@ -215,7 +205,6 @@ namespace KapiMuhafizi.Forms
                 return;
             }
 
-            // 1: Kılıç, 2: Ok silah seçimi
             if (e.KeyCode == Keys.D1 || e.KeyCode == Keys.NumPad1)
             {
                 engine.SelectWeapon(WeaponType.Sword);
@@ -341,7 +330,7 @@ namespace KapiMuhafizi.Forms
             else
             {
                 engine.SetPaused(false);
-                // Devam edildiğinde zaman sayacını sıfırla ki konumlar sıçramasın
+                // Devam ederken zaman sayacını sıfırla ki konumlar sıçramasın
                 stopwatch.Restart();
                 gameTimer.Start();
             }
@@ -361,7 +350,6 @@ namespace KapiMuhafizi.Forms
             stopwatch.Stop();
             UnsubscribeEngineEvents();
 
-            // Oyun bittiyse sonuç ekranı pencereden kapatılsa da OK döndür; yarım kaldıysa Cancel döndür
             DialogResult = Result != null ? DialogResult.OK : DialogResult.Cancel;
         }
 
@@ -401,7 +389,6 @@ namespace KapiMuhafizi.Forms
             g.TranslateTransform(0, HudHeight);
             g.SetClip(new Rectangle(0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight));
 
-            // Piksel zemin, kale yolu ve surlar
             g.DrawImage(PixelSprites.ArenaBackdrop, 0, 0, LevelConfig.ArenaWidth, LevelConfig.ArenaHeight);
 
             if (engine != null)
@@ -445,7 +432,6 @@ namespace KapiMuhafizi.Forms
                 gateSprite = PixelSprites.GateIntact;
             }
 
-            // Kapı görseli gerçek çarpışma kutusu (Gate.OpeningBounds) ile birebir örtüşür
             g.DrawImage(gateSprite, gate.OpeningBounds);
         }
 
@@ -472,7 +458,6 @@ namespace KapiMuhafizi.Forms
 
                     g.DrawImage(sprite, bounds);
 
-                    // Piksel can çubuğu
                     int barW = bounds.Width;
                     int barY = bounds.Y - 6;
                     float hpRatio = zombie.MaxHp > 0 ? (float)zombie.Hp / zombie.MaxHp : 0f;
@@ -489,10 +474,8 @@ namespace KapiMuhafizi.Forms
             int frame = isMoving ? (((int)(animClockSec * 7f)) % 2) : 0;
             Bitmap guardSprite = frame == 0 ? PixelSprites.GuardFrame0 : PixelSprites.GuardFrame1;
 
-            // Muhafız piksel görseli (16x16 -> 32x32 NearestNeighbor)
             g.DrawImage(guardSprite, player.Bounds);
 
-            // Seçili silahı nişan yönünde muhafızın elinde çiz (kılıç savrulurken savurma efekti çizilir)
             if (player.SelectedWeapon == WeaponType.Sword && engine != null && engine.IsSwordEffectActive)
             {
                 return;

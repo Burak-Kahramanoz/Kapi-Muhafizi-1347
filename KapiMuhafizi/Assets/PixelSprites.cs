@@ -8,10 +8,7 @@ using KapiMuhafizi.Game;
 
 namespace KapiMuhafizi.Assets
 {
-    /// <summary>
-    /// Oyun varlıklarının özgün piksel görsellerini yönetir.
-    /// Assets klasöründe PNG dosyaları varsa oradan yükler; yoksa aynı piksel matrislerinden bellekte üretir.
-    /// </summary>
+    // Piksel görsellerini Assets klasöründen yükler; dosya yoksa bellekte üretir
     public static class PixelSprites
     {
         private static bool initialized;
@@ -38,7 +35,6 @@ namespace KapiMuhafizi.Assets
             get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets"); }
         }
 
-        /// <summary>Tüm piksel görsellerini bir kez yükler veya üretir.</summary>
         public static void EnsureInitialized()
         {
             if (initialized)
@@ -66,7 +62,6 @@ namespace KapiMuhafizi.Assets
             initialized = true;
         }
 
-        /// <summary>Üretilen özgün piksel görsellerini verilen klasöre PNG olarak kaydeder.</summary>
         public static void ExportPngAssets(string targetFolder)
         {
             Directory.CreateDirectory(targetFolder);
@@ -114,13 +109,12 @@ namespace KapiMuhafizi.Assets
             }
             catch
             {
-                // Dosya okunamazsa kodla üretilen yedeği kullan
             }
 
             return generatedFallback;
         }
 
-        /// <summary>Harf tabanlı piksel matrisini (string dizisi) Bitmap nesnesine dönüştürür.</summary>
+        // Karakter dizisi şeklindeki piksel desenini Bitmap'e çevirir
         private static Bitmap BuildFromGrid(string[] rows, Dictionary<char, Color> palette)
         {
             int height = rows.Length;
@@ -148,19 +142,19 @@ namespace KapiMuhafizi.Assets
             return bmp;
         }
 
-        // 16x16 Ortaçağ Kale Muhafızı (miğfer, mavi tunik, altın arma, iki kare yürüyüş)
+        // 16x16 Muhafız
         private static Bitmap CreateGuardBitmap(int frame)
         {
             var palette = new Dictionary<char, Color>
             {
-                { 'O', Color.FromArgb(24, 26, 32) },     // Koyu dış kontur
-                { 'S', Color.FromArgb(196, 204, 214) },  // Çelik miğfer açık
-                { 'M', Color.FromArgb(132, 142, 156) },  // Çelik gölge / zırh
-                { 'F', Color.FromArgb(232, 192, 154) },  // Yüz ten rengi
-                { 'B', Color.FromArgb(46, 108, 188) },   // Mavi muhafız tuniği
-                { 'D', Color.FromArgb(30, 74, 134) },    // Koyu mavi gölge
-                { 'G', Color.FromArgb(240, 198, 78) },   // Altın arma / kemer tokası
-                { 'L', Color.FromArgb(98, 62, 34) }      // Deri kemer ve çizmeler
+                { 'O', Color.FromArgb(24, 26, 32) },
+                { 'S', Color.FromArgb(196, 204, 214) },
+                { 'M', Color.FromArgb(132, 142, 156) },
+                { 'F', Color.FromArgb(232, 192, 154) },
+                { 'B', Color.FromArgb(46, 108, 188) },
+                { 'D', Color.FromArgb(30, 74, 134) },
+                { 'G', Color.FromArgb(240, 198, 78) },
+                { 'L', Color.FromArgb(98, 62, 34) }
             };
 
             string[] rows = frame == 0
@@ -206,7 +200,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 14x14 Normal Zombi (yeşil salgın derisi, yırtık kahverengi giysi, uzanmış kollar)
+        // 14x14 Normal zombi
         private static Bitmap CreateNormalZombieBitmap(int frame)
         {
             var palette = new Dictionary<char, Color>
@@ -258,7 +252,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 14x14 Hızlı Zombi (koyu kızıl/bordo koşucu zombi, parlak gözler, kambur silüet)
+        // 14x14 Hızlı zombi
         private static Bitmap CreateFastZombieBitmap(int frame)
         {
             var palette = new Dictionary<char, Color>
@@ -310,7 +304,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 16x16 Kılıç (sağa bakan çelik kılıç, altın balçak)
+        // 16x16 Kılıç
         private static Bitmap CreateSwordBitmap()
         {
             var palette = new Dictionary<char, Color>
@@ -345,7 +339,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 16x16 Yay (sağa bakan ahşap yay ve kiriş)
+        // 16x16 Yay
         private static Bitmap CreateBowBitmap()
         {
             var palette = new Dictionary<char, Color>
@@ -379,7 +373,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 16x7 Ok (sağa bakan piksel ok: tüy, ahşap gövde, çelik temren)
+        // 16x7 Ok
         private static Bitmap CreateArrowBitmap()
         {
             var palette = new Dictionary<char, Color>
@@ -404,7 +398,7 @@ namespace KapiMuhafizi.Assets
             return BuildFromGrid(rows, palette);
         }
 
-        // 32x32 Piksel çim/yosun zemin karosu (16x16 desenin 2x piksel ölçeği)
+        // 32x32 Çim zemin karosu
         private static Bitmap CreateGroundTileBitmap()
         {
             var bmp = new Bitmap(32, 32, PixelFormat.Format32bppArgb);
@@ -420,8 +414,6 @@ namespace KapiMuhafizi.Assets
             using (var pebbleBrush = new SolidBrush(pebble))
             {
                 g.FillRectangle(baseBrush, 0, 0, 32, 32);
-
-                // 2x2 piksel çim tutamları
                 g.FillRectangle(darkBrush, 4, 6, 4, 2);
                 g.FillRectangle(lightBrush, 6, 4, 2, 2);
                 g.FillRectangle(darkBrush, 20, 14, 4, 2);
@@ -435,7 +427,7 @@ namespace KapiMuhafizi.Assets
             return bmp;
         }
 
-        // 32x32 Toprak ve taş döşeli kale yolu karosu
+        // 32x32 Kale yolu karosu
         private static Bitmap CreateRoadTileBitmap()
         {
             var bmp = new Bitmap(32, 32, PixelFormat.Format32bppArgb);
@@ -457,7 +449,7 @@ namespace KapiMuhafizi.Assets
             return bmp;
         }
 
-        // 32x52 Kale suru karosu (mazgallı taş duvar)
+        // 32x52 Kale suru karosu
         private static Bitmap CreateWallTileBitmap()
         {
             var bmp = new Bitmap(32, 52, PixelFormat.Format32bppArgb);
@@ -470,12 +462,11 @@ namespace KapiMuhafizi.Assets
             {
                 g.FillRectangle(mortarBrush, 0, 0, 32, 52);
 
-                // Üst mazgal boşluğu (crenellation)
+                // Sur mazgalları
                 g.FillRectangle(merlonBack, 20, 0, 12, 8);
                 g.FillRectangle(stoneMain, 2, 2, 16, 8);
                 g.FillRectangle(stoneLight, 2, 2, 16, 2);
 
-                // Taş blok sıraları
                 int[] rowYs = { 12, 24, 36 };
                 for (int r = 0; r < rowYs.Length; r++)
                 {
@@ -497,7 +488,7 @@ namespace KapiMuhafizi.Assets
             return bmp;
         }
 
-        // 140x52 Kale Kapısı (Gate.OpeningBounds = 140x52 ile birebir örtüşür; state: 0=sağlam, 1=hasarlı, 2=yıkık)
+        // 140x52 Kale kapısı (0: sağlam, 1: hasarlı, 2: yıkık)
         private static Bitmap CreateGateBitmap(int damageState)
         {
             var bmp = new Bitmap(Gate.OpeningWidth, Gate.WallHeight, PixelFormat.Format32bppArgb);
@@ -512,14 +503,12 @@ namespace KapiMuhafizi.Assets
             using (var breachBrush = new SolidBrush(Color.FromArgb(26, 20, 18)))
             using (var goldRingPen = new Pen(Color.FromArgb(214, 174, 72), 2f))
             {
-                // Yan taş söveler (her iki yanda 10 piksel taş kemer direği)
                 g.FillRectangle(archBrush, 0, 0, Gate.OpeningWidth, Gate.WallHeight);
                 g.FillRectangle(archLight, 0, 0, 10, 4);
                 g.FillRectangle(archLight, Gate.OpeningWidth - 10, 0, 10, 4);
 
                 if (damageState == 2)
                 {
-                    // Yıkılmış kapı: ortası karanlık gedik ve kırık kalas uçları
                     g.FillRectangle(breachBrush, 10, 4, Gate.OpeningWidth - 20, Gate.WallHeight - 4);
                     g.FillRectangle(woodDark, 10, 6, 18, 44);
                     g.FillRectangle(woodDark, Gate.OpeningWidth - 28, 10, 18, 40);
@@ -528,23 +517,19 @@ namespace KapiMuhafizi.Assets
                     return bmp;
                 }
 
-                // Çift kanatlı meşe kale kapısı
                 int doorX = 10;
                 int doorW = Gate.OpeningWidth - 20;
                 g.FillRectangle(woodMain, doorX, 4, doorW, Gate.WallHeight - 4);
 
-                // Dikey kalas çizgileri
                 for (int px = doorX; px < doorX + doorW; px += 12)
                 {
                     g.FillRectangle(woodLight, px + 1, 4, 2, Gate.WallHeight - 4);
                     g.FillRectangle(woodDark, px + 10, 4, 2, Gate.WallHeight - 4);
                 }
 
-                // Orta kapı birleşim çizgisi
                 int midX = Gate.OpeningWidth / 2;
                 g.FillRectangle(breachBrush, midX - 2, 4, 4, Gate.WallHeight - 4);
 
-                // Yatay perçinli demir kuşaklar
                 int[] bandYs = { 12, 36 };
                 foreach (int by in bandYs)
                 {
@@ -555,13 +540,11 @@ namespace KapiMuhafizi.Assets
                     }
                 }
 
-                // Kapı tokmak halkaları
                 g.DrawRectangle(goldRingPen, midX - 16, 22, 8, 8);
                 g.DrawRectangle(goldRingPen, midX + 8, 22, 8, 8);
 
                 if (damageState == 1)
                 {
-                    // Hasarlı kapı çatlakları
                     g.FillRectangle(breachBrush, midX - 24, 8, 4, 22);
                     g.FillRectangle(breachBrush, midX - 20, 26, 6, 16);
                     g.FillRectangle(breachBrush, midX + 18, 14, 4, 26);
@@ -571,7 +554,7 @@ namespace KapiMuhafizi.Assets
             return bmp;
         }
 
-        // Her karede tekrar döşememek için zemin + yol + surları 800x600 tek arka plan olarak hazırlar
+        // Zemin, yol ve surları 800x600 tek arka plan görselinde birleştirir
         private static Bitmap BuildArenaBackdrop()
         {
             var backdrop = new Bitmap(LevelConfig.ArenaWidth, LevelConfig.ArenaHeight, PixelFormat.Format32bppArgb);
@@ -580,7 +563,6 @@ namespace KapiMuhafizi.Assets
                 g.InterpolationMode = InterpolationMode.NearestNeighbor;
                 g.PixelOffsetMode = PixelOffsetMode.Half;
 
-                // Zemin karoları
                 for (int y = 0; y < Gate.WallY; y += GroundTile.Height)
                 {
                     for (int x = 0; x < LevelConfig.ArenaWidth; x += GroundTile.Width)
@@ -589,7 +571,6 @@ namespace KapiMuhafizi.Assets
                     }
                 }
 
-                // Kapı açıklığına inen piksel taş/toprak yol
                 int roadLeft = Gate.OpeningX + 6;
                 int roadRight = Gate.OpeningX + Gate.OpeningWidth - 6;
                 using (var borderBrush = new SolidBrush(Color.FromArgb(68, 60, 46)))
@@ -606,7 +587,7 @@ namespace KapiMuhafizi.Assets
                     }
                 }
 
-                // Alt yarı savunma sınırı taş işaretçileri (Y = 300)
+                // Alt yarı sınırı (Y = 300)
                 int patrolLineY = LevelConfig.ArenaHeight / 2;
                 using (var markerDark = new SolidBrush(Color.FromArgb(70, 74, 66)))
                 using (var markerLight = new SolidBrush(Color.FromArgb(118, 120, 110)))
@@ -618,12 +599,10 @@ namespace KapiMuhafizi.Assets
                     }
                 }
 
-                // Sol ve sağ kale surları (Gate.LeftWallBounds ve Gate.RightWallBounds ile tam örtüşür)
                 DrawTiledWall(g, new Rectangle(0, Gate.WallY, Gate.OpeningX, Gate.WallHeight));
                 int rightX = Gate.OpeningX + Gate.OpeningWidth;
                 DrawTiledWall(g, new Rectangle(rightX, Gate.WallY, LevelConfig.ArenaWidth - rightX, Gate.WallHeight));
 
-                // Kapının iki yanındaki burç kule çıkıntıları (açıklığın içine taşmaz)
                 DrawTowerPillar(g, Gate.OpeningX - 24, Gate.WallY - 4);
                 DrawTowerPillar(g, rightX, Gate.WallY - 4);
             }

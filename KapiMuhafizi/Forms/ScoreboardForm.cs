@@ -11,14 +11,10 @@ using KapiMuhafizi.Services;
 
 namespace KapiMuhafizi.Forms
 {
-    /// <summary>
-    /// Kullanıcının skor geçmişini, genel en yüksek 10 skoru, çizgi/sütun grafiklerini ve CSV dışa aktarmayı sunar.
-    /// </summary>
     public partial class ScoreboardForm : Form
     {
         private readonly User currentUser;
 
-        // Designer için parametresiz kurucu: veritabanına erişmez.
         public ScoreboardForm()
         {
             InitializeComponent();
@@ -30,7 +26,7 @@ namespace KapiMuhafizi.Forms
             if (user != null)
             {
                 Text = "Skor Tablosu - " + user.Username;
-                lblHeader.Text = "Skor Tablosu — Muhafız: " + user.Username;
+                lblHeader.Text = "Skor Tablosu - Muhafız: " + user.Username;
             }
         }
 

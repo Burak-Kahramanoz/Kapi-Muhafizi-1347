@@ -4,17 +4,13 @@ using System.Security.Cryptography;
 
 namespace KapiMuhafizi.Services
 {
-    /// <summary>
-    /// Şifreleri PBKDF2-HMAC-SHA256 ile özetler (hash). Şifre asla düz metin saklanmaz.
-    /// Saklanan özet biçimi: "yinelemeSayısı:base64Özet" (örn. "100000:Xy...=").
-    /// </summary>
+    // Şifreleri PBKDF2-HMAC-SHA256 ve rastgele salt ile hash'ler
     public static class PasswordHasher
     {
-        private const int SaltSize = 16;        // 128 bit rastgele salt
-        private const int HashSize = 32;        // 256 bit özet
+        private const int SaltSize = 16;
+        private const int HashSize = 32;
         private const int DefaultIterations = 100000;
 
-        /// <summary>Kullanıcıya özel rastgele salt üretir (base64).</summary>
         public static string CreateSalt()
         {
             byte[] salt = new byte[SaltSize];
@@ -25,14 +21,13 @@ namespace KapiMuhafizi.Services
             return Convert.ToBase64String(salt);
         }
 
-        /// <summary>Şifreyi verilen salt ile özetler. Yineleme sayısı özetin başına eklenir.</summary>
+        // Özet "iterasyon:base64Hash" biçiminde saklanır
         public static string HashPassword(string password, string salt)
         {
             byte[] hash = ComputeHash(password, salt, DefaultIterations);
             return DefaultIterations.ToString(CultureInfo.InvariantCulture) + ":" + Convert.ToBase64String(hash);
         }
 
-        /// <summary>Girilen şifrenin saklanan özetle eşleşip eşleşmediğini kontrol eder.</summary>
         public static bool VerifyPassword(string password, string salt, string storedHash)
         {
             if (string.IsNullOrEmpty(storedHash))
@@ -70,7 +65,6 @@ namespace KapiMuhafizi.Services
             }
         }
 
-        // Sabit zamanlı karşılaştırma: zamanlama saldırılarına karşı tüm baytlar karşılaştırılır.
         private static bool AreEqual(byte[] a, byte[] b)
         {
             if (a.Length != b.Length)
