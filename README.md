@@ -47,4 +47,4 @@ Görsel Programlama (2026-2027 Güz) dersi kapsamında C# Windows Forms (.NET Fr
 
 ## Görsel Kaynakları
 
-`KapiMuhafizi/Assets/` içindeki tüm piksel görselleri proje kapsamında kod üzerinde piksel matrisleriyle oluşturulup PNG olarak dışa aktarılmıştır. Dışarıdan hazır veya telifli görsel kullanılmamıştır.
+`KapiMuhafizi/Assets/` içindeki tüm piksel görselleri proje kapsamında kod üzerinde piksel matrisleriyle oluşturulup PNG olarak dışa aktarılmıştır.
